@@ -1,0 +1,25 @@
+Save each photo in the public/images folder with EXACTLY this file name (.jpg).
+Good free sources (free for commercial use): pixabay.com, pexels.com, unsplash.com
+
+chicken-karahi.jpg    ->  search: Chicken Karahi
+mutton-karahi.jpg    ->  search: Mutton Karahi
+beef-karahi.jpg    ->  search: Beef Karahi
+chicken-biryani.jpg    ->  search: Chicken Biryani
+beef-biryani.jpg    ->  search: Beef Biryani
+zeera-rice.jpg    ->  search: Zeera Rice
+chicken-tikka.jpg    ->  search: Chicken Tikka
+seekh-kebab.jpg    ->  search: Seekh Kebab
+malai-boti.jpg    ->  search: Malai Boti
+zinger-burger.jpg    ->  search: Zinger Burger
+beef-burger.jpg    ->  search: Beef Burger
+double-zinger-burger.jpg    ->  search: Double Zinger Burger
+pepperoni-pizza.jpg    ->  search: Pepperoni Pizza
+chicken-tikka-pizza.jpg    ->  search: Chicken Tikka Pizza
+fajita-pizza.jpg    ->  search: Fajita Pizza
+club-sandwich.jpg    ->  search: Club Sandwich
+chicken-tikka-roll.jpg    ->  search: Chicken Tikka Roll
+oreo-shake.jpg    ->  search: Oreo Shake
+mango-shake.jpg    ->  search: Mango Shake
+chocolate-shake.jpg    ->  search: Chocolate Shake
+
+No photo yet? The illustration shows instead, so you can add them one at a time.
