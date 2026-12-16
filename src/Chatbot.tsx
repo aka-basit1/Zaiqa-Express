@@ -7,8 +7,8 @@ const chips = ["Lunch under 1000", "Calories in Chicken Biryani", "My order", "R
 function ChatIcon() {
   return (
     <svg viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M4 8a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H14l-6 5v-5H8a4 4 0 0 1-4-4z" fill="#FFC72C" />
-      <circle cx="11" cy="13" r="2" fill="#2B1A12" /><circle cx="16" cy="13" r="2" fill="#2B1A12" /><circle cx="21" cy="13" r="2" fill="#2B1A12" />
+      <path d="M4 8a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H14l-6 5v-5H8a4 4 0 0 1-4-4z" fill="#FFFFFF" />
+      <circle cx="11" cy="13" r="2" fill="#D9480F" /><circle cx="16" cy="13" r="2" fill="#D9480F" /><circle cx="21" cy="13" r="2" fill="#D9480F" />
     </svg>
   );
 }

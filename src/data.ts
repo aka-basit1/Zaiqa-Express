@@ -295,6 +295,17 @@ export const sizes = [
 
 
 
+// Footer details. Replace every value with your real ones.
+export const contact = {
+  phone: "0300 0000000",
+  whatsapp: "920000000000", // international format, digits only (no + or spaces)
+  email: "example@zaiqaexpress.com",
+  address: "Shop # 0, Street name 0, City Bahawalpur, Pakistan",
+  hours: "Daily, 12:00 PM to 12:00 AM",
+  reviewLink: "", // paste your Google Maps or Facebook review link, or leave empty
+};
+
+
 // Real photos: save images in /public/images and list them here, e.g.
 // "Chicken Karahi": "/images/chicken-karahi.jpg". Dishes without a photo show an illustration.
 export const photos: Record<string, string> = {};

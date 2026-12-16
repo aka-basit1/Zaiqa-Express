@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { menu, categories, sizes, Item } from "./data";
+import { menu, categories, sizes, contact, Item } from "./data";
 import { CartLine } from "./chat";
 import Chatbot from "./Chatbot";
 import { PizzaPhoto, FoodImage } from "./FoodImage";
+import Herbs from "./Herbs";
 
 const rs = (n: number) => "Rs. " + n.toLocaleString();
 
@@ -49,20 +50,25 @@ export default function App() {
       </header>
 
       <section className="hero">
+        <Herbs className="herb-a" />
         <div className="hero-text">
           <p className="tag">Desi + fast food</p>
-          <h1>Karahi to burgers. Hot in 30 minutes.</h1>
+          <h1>We provide the best food for you</h1>
           <p>Order your favourites or ask our AI what to eat for your budget.</p>
           <a className="btn red" href="#menu">Order now</a>
         </div>
-        <div className="ring">
-          {pizzas.map((p, i) => (
-            <div key={p.name} className={"slide s" + (i + 1)}>
-              <PizzaPhoto name={p.name} dots={p.dots} />
-              <b>{p.name}</b>
-            </div>
-          ))}
+        <div className="hero-art">
+          <img className="hero-photo" src="/images/chicken-karahi.jpg" alt="Chicken karahi" />
+          <div className="ring">
+            {pizzas.map((p, i) => (
+              <div key={p.name} className={"slide s" + (i + 1)}>
+                <PizzaPhoto name={p.name} dots={p.dots} />
+                <b>{p.name}</b>
+              </div>
+            ))}
+          </div>
         </div>
+        <Herbs className="herb-b" />
       </section>
 
       <main id="menu" className="menu">
@@ -104,6 +110,32 @@ export default function App() {
           })}
         </div>
       </main>
+
+      <footer className="foot">
+        <div className="foot-grid">
+          <div>
+            <b className="foot-logo">ZAIQA EXPRESS</b>
+            <p>Desi Pakistani food, pizzas, burgers and shakes, made fresh and delivered fast.</p>
+          </div>
+          <div>
+            <h4>Contact</h4>
+            <p><a href={"tel:" + contact.phone.replace(/\s/g, "")}>{contact.phone}</a></p>
+            <p><a href={"https://wa.me/" + contact.whatsapp} target="_blank" rel="noreferrer">WhatsApp us</a></p>
+            <p><a href={"mailto:" + contact.email}>{contact.email}</a></p>
+          </div>
+          <div>
+            <h4>Visit us</h4>
+            <p>{contact.address}</p>
+            <p>{contact.hours}</p>
+          </div>
+          <div>
+            <h4>Reviews</h4>
+            <p>Enjoyed your meal? Tell us how we did.</p>
+            {contact.reviewLink && <a className="btn red" href={contact.reviewLink} target="_blank" rel="noreferrer">Write a review</a>}
+          </div>
+        </div>
+        <p className="foot-note">Zaiqa Express. Demo restaurant: no real payments are taken.</p>
+      </footer>
 
 
       {showCart && (
