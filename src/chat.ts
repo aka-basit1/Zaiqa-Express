@@ -26,6 +26,8 @@ const mealWords: Record<string, string[]> = {
 };
 const rs = (n: number) => "Rs. " + n.toLocaleString();
 
+const sides = ["Drinks", "Desserts", "Breads & Sides", "Fries & Snacks"];
+
 // Simple rule-based assistant. It reads the menu data, so no API key is needed.
 // Fixes common spellings so "briyani" or "karhai" still match.
 const alias: [RegExp, string][] = [
@@ -113,7 +115,7 @@ export function reply(text: string, cart: CartLine[], prev = ""): string {
         (!meal || i.meals.includes(meal)) && (!budget || i.price <= budget),
     );
     const mains = pool
-      .filter((i) => i.cat !== "Shakes")
+      .filter((i) => !sides.includes(i.cat))
       .sort((a, b) => (budget ? b.price - a.price : b.protein - a.protein));
     if (!mains.length) {
       return t(
@@ -124,7 +126,7 @@ export function reply(text: string, cart: CartLine[], prev = ""): string {
     const drink = menu
       .filter(
         (i) =>
-          i.cat === "Shakes" && (!budget || i.price + mains[0].price <= budget),
+          i.name.endsWith("Shake") && (!budget || i.price + mains[0].price <= budget),
       )
       .sort((a, b) => a.cal - b.cal)[0];
     const top = mains

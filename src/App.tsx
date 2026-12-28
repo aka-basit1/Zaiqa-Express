@@ -1,11 +1,14 @@
-import { useState } from "react";
-import { menu, categories, sizes, contact, Item } from "./data";
+import { useEffect, useRef, useState } from "react";
+import { menu, sizes, sections, contact, dealCards, Item } from "./data";
 import { CartLine } from "./chat";
 import Chatbot from "./Chatbot";
 import { PizzaPhoto, FoodImage } from "./FoodImage";
 import Herbs from "./Herbs";
 
 const rs = (n: number) => "Rs. " + n.toLocaleString();
+
+const allCats = sections.flatMap((s) => s.cats);
+const idOf = (c: string) => "cat-" + c.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 // Hero pizzas (illustrations, see FoodImage.tsx)
 const pizzas = [
@@ -16,7 +19,39 @@ const pizzas = [
 ];
 
 export default function App() {
-  const [cat, setCat] = useState("All");
+  const [active, setActive] = useState(allCats[0]);
+  const lock = useRef(false);
+  const bar = useRef<HTMLDivElement>(null);
+
+  // Highlights the category the customer is currently looking at.
+  useEffect(() => {
+    const onScroll = () => {
+      if (lock.current) return;
+      let current = allCats[0];
+      for (const c of allCats) {
+        const el = document.getElementById(idOf(c));
+        if (el && el.getBoundingClientRect().top <= 150) current = c;
+      }
+      setActive(current);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Keeps the highlighted button in view inside the bar.
+  useEffect(() => {
+    const b = bar.current;
+    const el = b?.querySelector<HTMLElement>(".on");
+    if (b && el) b.scrollTo({ left: el.offsetLeft - b.clientWidth / 2 + el.clientWidth / 2, behavior: "smooth" });
+  }, [active]);
+
+  const goTo = (c: string) => {
+    setActive(c);
+    lock.current = true;
+    document.getElementById(idOf(c))?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(() => { lock.current = false; }, 900);
+  };
   const [cart, setCart] = useState<CartLine[]>([]);
   const [showCart, setShowCart] = useState(false);
   const [placed, setPlaced] = useState(false);
@@ -40,7 +75,6 @@ export default function App() {
 
   const count = cart.reduce((s, l) => s + l.qty, 0);
   const total = cart.reduce((s, l) => s + l.qty * l.item.price, 0);
-  const shown = cat === "All" ? menu : menu.filter((i) => i.cat === cat);
 
   return (
     <>
@@ -72,43 +106,89 @@ export default function App() {
       </section>
 
       <main id="menu" className="menu">
-        <h2>Menu</h2>
-        <div className="tabs">
-          {["All", ...categories].map((c) => (
-            <button key={c} className={c === cat ? "on" : ""} onClick={() => setCat(c)}>{c}</button>
+        <div className="catbar" ref={bar}>
+          {allCats.map((c) => (
+            <button key={c} className={c === active ? "on" : ""} onClick={() => goTo(c)}>{c}</button>
           ))}
         </div>
-        <div className="grid">
-          {shown.map((i) => {
-            const v = sizedItem(i);
-            return (
-              <article key={i.id} className="card">
-                <div className="photo">
-                  <FoodImage item={i} />
-                  <span className="cat">{i.cat}</span>
+        {sections.map((sec) => (
+          <section key={sec.title} className="sec">
+            {sec.cats.length > 1 && (
+              <>
+                <h2>{sec.title}</h2>
+                <p className="sec-sub">{sec.subtitle}</p>
+              </>
+            )}
+            {sec.cats.map((c) => (
+              <div key={c} id={idOf(c)} className="cat-block">
+                {sec.cats.length > 1 ? (
+                  <h3 className="cat-title">{c}</h3>
+                ) : (
+                  <>
+                    <h2>{sec.title}</h2>
+                    <p className="sec-sub">{sec.subtitle}</p>
+                  </>
+                )}
+                <div className="grid">
+                  {c === "Deals" && dealCards.map((d) => (
+                    <article key={d.item.id} className="card deal">
+                      <div className="deal-head">
+                        <span className="cat">{d.deal.serves}</span>
+                        <span className="save">Save {rs(d.save)}</span>
+                        <h3>{d.deal.name}</h3>
+                      </div>
+                      <div className="body">
+                        <ul className="deal-list">
+                          {d.lines.map((l) => (
+                            <li key={l} className={l.startsWith("Free") ? "free" : ""}>{l}</li>
+                          ))}
+                        </ul>
+                        <div className="pills"><span>{d.item.cal} kcal</span><span>{d.item.protein}g protein</span></div>
+                        <div className="row">
+                          <div>
+                            <b className="price">{rs(d.item.price)}</b>
+                            <s className="was">{rs(d.worth)}</s>
+                          </div>
+                          <button className="add" onClick={() => change(d.item, 1)} aria-label={"Add " + d.deal.name}>+</button>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+
+                  {menu.filter((i) => i.cat === c).map((i) => {
+                    const v = sizedItem(i);
+                    return (
+                      <article key={i.id} className="card">
+                        <div className="photo">
+                          <FoodImage item={i} />
+                          <span className="cat">{i.cat}</span>
+                        </div>
+                        <div className="body">
+                          <h3>{i.name}</h3>
+                          <p className="ing">{i.ingredients}</p>
+                          {i.cat === "Pizza" && (
+                            <div className="sizes">
+                              {sizes.map((s) => (
+                                <button key={s.label} className={(pick[i.id] || "Medium") === s.label ? "on" : ""} onClick={() => setPick({ ...pick, [i.id]: s.label })}>
+                                  {s.label}
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                          <div className="pills"><span>{v.cal} kcal</span><span>{i.protein}g protein</span></div>
+                          <div className="row">
+                            <b className="price">{rs(v.price)}</b>
+                            <button className="add" onClick={() => change(v, 1)} aria-label={"Add " + v.name}>+</button>
+                          </div>
+                        </div>
+                      </article>
+                    );
+                  })}
                 </div>
-                <div className="body">
-                  <h3>{i.name}</h3>
-                  <p className="ing">{i.ingredients}</p>
-                  {i.cat === "Pizza" && (
-                    <div className="sizes">
-                      {sizes.map((s) => (
-                        <button key={s.label} className={(pick[i.id] || "Medium") === s.label ? "on" : ""} onClick={() => setPick({ ...pick, [i.id]: s.label })}>
-                          {s.label}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                  <div className="pills"><span>{v.cal} kcal</span><span>{i.protein}g protein</span></div>
-                  <div className="row">
-                    <b className="price">{rs(v.price)}</b>
-                    <button className="add" onClick={() => change(v, 1)} aria-label={"Add " + v.name}>+</button>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
+              </div>
+            ))}
+          </section>
+        ))}
       </main>
 
       <footer className="foot">

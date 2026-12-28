@@ -46,7 +46,7 @@ export function FoodImage({ item }: { item: Item }) {
   }
 
   let art;
-  if (item.cat === "Karahi") {
+  if (item.cat === "Karahi & Nihari") {
     const c = n.includes("mutton") ? "#A8451E" : n.includes("beef") ? "#8E2F1B" : "#D9822B";
     art = (
       <g>

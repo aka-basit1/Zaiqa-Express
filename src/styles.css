@@ -779,3 +779,126 @@ h3,
     text-align: center;
     font-size: 13px;
 }
+
+
+
+.sec {
+    margin-bottom: 56px;
+}
+
+.sec+.sec {
+    padding-top: 40px;
+    border-top: 1px solid var(--line);
+}
+
+.sec h2 {
+    margin: 0 0 4px;
+    font-size: clamp(26px, 4vw, 36px);
+}
+
+.sec-sub {
+    margin: 0 0 16px;
+    color: #5b6475;
+}
+
+
+
+
+.catbar {
+    position: sticky;
+    top: 64px;
+    z-index: 4;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    margin: 0 -5vw 20px;
+    padding: 10px 5vw;
+    background: #faf7f1;
+    scrollbar-width: none;
+}
+
+.catbar::-webkit-scrollbar {
+    display: none;
+}
+
+.catbar button {
+    flex: none;
+    border: 2px solid var(--red);
+    background: #fff;
+    color: var(--dark);
+    border-radius: 22px;
+    padding: 8px 16px;
+    min-height: 40px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.catbar button.on {
+    background: var(--red);
+    color: #fff;
+}
+
+.cat-block {
+    scroll-margin-top: 140px;
+    margin-bottom: 36px;
+}
+
+.cat-title {
+    margin: 0 0 14px;
+    font-size: 24px;
+}
+
+
+.deal {
+    border: 2px solid var(--red);
+}
+
+.deal-head {
+    position: relative;
+    background: var(--dark);
+    color: #fff;
+    padding: 16px;
+}
+
+.deal-head h3 {
+    margin: 10px 0 0;
+    color: #fff;
+    font-size: 22px;
+}
+
+.deal-head .cat {
+    position: static;
+    display: inline-block;
+}
+
+.save {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: var(--yellow);
+    color: var(--dark);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+
+.deal-list {
+    margin: 0;
+    padding-left: 18px;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.deal-list .free {
+    list-style: none;
+    margin-left: -18px;
+    color: #1b7f3b;
+    font-weight: 700;
+}
+
+.was {
+    margin-left: 8px;
+    color: #6b7280;
+    font-size: 14px;
+}
